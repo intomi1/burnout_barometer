@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burnout Barometer – 2‑Minute Quick Test (Pro)</title>
+<meta property="og:title" content="Burnout Barometer – 2‑Minute Quick Test">
+<meta property="og:description" content="Instant burnout risk score (0–100). Private, local.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://intomi1.github.io/burnout-barometer/">
+<meta property="og:image" content="https://intomi1.github.io/burnout-barometer/social-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { --accent:#1F7A8C; --green:#2e7d32; --yellow:#f9a825; --orange:#ef6c00; --red:#c62828; --text:#222 }
+*{box-sizing:border-box} body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#fafafa;color:var(--text)}
+header{padding:20px;background:#fff;border-bottom:1px solid #e0e0e0;position:sticky;top:0;z-index:10}
+h1{margin:0 0 6px;font-size:clamp(1.25rem,1.2rem + 1vw,1.8rem)} .desc{color:#555;font-size:.95rem}
+main{max-width:900px;margin:0 auto;padding:16px} .brand{display:flex;align-items:center;gap:12px;margin-bottom:8px} .brand img{width:160px;height:auto}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:14px;padding:16px;margin:12px 0} .grid{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+label{font-weight:600;display:block;margin-bottom:6px} .row{margin-bottom:8px}
+select,input[type=number]{width:100%;padding:10px;border-radius:10px;border:1px solid #cfd8dc;background:#fff;font-size:1rem}
+.pill{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;color:#fff} .pill.green{background:#2e7d32} .pill.yellow{background:#f9a825} .pill.orange{background:#ef6c00} .pill.red{background:#c62828}
+.score{font-size:clamp(1.8rem,1.4rem + 1.5vw,2.4rem);font-weight:800;margin:0} .subscore{font-weight:700}
+.bars{display:grid;gap:10px} .bar{height:12px;background:#eceff1;border-radius:999px;overflow:hidden} .bar>span{display:block;height:100%;width:0%;background:var(--accent)}
+.tip{padding:10px 12px;border-radius:10px;background:#f5f5f5;font-size:.95rem} .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px} .btn{appearance:none;border:1px solid var(--accent);color:var(--accent);background:#fff;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+footer{text-align:center;color:#999;padding:20px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <img alt="intomi burnout barometer" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAB4CAYAAAAqliEPAAASCUlEQVR4nO3de9wcVX3H8U8uEBIIRTFcAjgB5SoVqERARFGEQUTRwtCW60uB1LEgt1HaqSFWYBQZIFJg5RIKQiiwYAWLYXnZF3cUCMglUKICGSBFQriEEBIISfrHmYVl2X2emTO7z+w++b5fr+f1JLtzLnt2nv3tOXPOGRAREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREREZHuGlF2BZo5YfwGsHaOJDOTKDisW/URkdb0typSzMiyKyAiIrI6UgAWEREpgQKwiIhICUaXXQEpzgnj2cCnciR5MImCnbtVHxERGZx6wCIiIiVQABYRESmBArCIiEgJFIBFRERKoAAsIiJSAgVgERGREvTcMqQkCtYpuw4iMjj9rYoUox6wiIhICRSARURESqAALCIiUoKeuwbcj5ww3gj4GrAn8NfARGBd4B1gEZAAjwC3A79OomBxKRXtEU4Ybw3sBuwEbAVsCmwIjAPGYtptKfA6MB94FngUeBC4O4mCN0qodm5OGK8NfBX4Mua1boI5L5YACzHnxN3ANUkUvGBZxkaAB+wB7AhMAMYDy9IyngLuB2rAnUkUrLR/RSLSSavl/YA7VYYTxjsAIXAgMCpjXkuBS4HTkih4KWsFnDBeBygzcN+TRMFnbRM7YbwtcDTwDWDzAvV4G7gLuBK4LomCpQXyeh8njEcDy3Mm+8C5kb5XJwMnAOtlyGMFUAXCJAqeyVKoE8bbAP9GvnNvHvBj4NJOBGLdD1ikGA1BW3DCeKwTxtMxPbKDyf4BCKaHdxzwv04Y79+F6vUUJ4wnO2FcA54ATqJY8AVYE9gLuByY74RxmPY0e4ITxntgeus/JFvwBXP+/D3whBPGxwyS/ygnjE8FHiP/uTcJuAi4xwnjTXOkE5EuUADOyQnjzYF7gePJ9+HXbH3gRieMj+pIxXqME8brOmF8CWb4c58uFfMh4AxgrhPG+3apjMycMD4C+B/sv2SsBVzshPE5bfIfD9yC6fkWuXy0K3C/E8ZbFshDRApSAM7BCePtMMF3xw5lORLzgfvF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" />
+    <div>
+      <h1>Burnout Barometer – 2‑Minute Quick Test <span style="color:#666">(Pro weights)</span></h1>
+      <div class="desc">Weekly snapshot. Instant <b>BRI_Pro</b> (0–100) and zone. Everything runs locally.</div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <div class="grid">
+      <div>
+        <div class="row"><label for="wi">How intense was your work this week?</label>
+          <select id="wi"><option value="1">1 – calm / easy‑going</option><option value="2" selected>2 – slightly tense</option><option value="3">3 – normal / controlled</option><option value="4">4 – stressful</option><option value="5">5 – very stressful</option></select></div>
+        <div class="row"><label for="sleep">Average sleep (hours/night)</label><input id="sleep" type="number" min="0" max="12" step="0.25" value="7.0"></div>
+        <div class="row"><label for="rec">Daily recovery (minutes/day)</label><input id="rec" type="number" min="0" max="240" step="5" value="40"></div>
+        <div class="row"><label for="lsr">Free‑time “temperature”</label>
+          <select id="lsr"><option value="1">1 – relaxing</option><option value="2" selected>2 – mostly relaxing</option><option value="3">3 – mixed</option><option value="4">4 – rather tense</option><option value="5">5 – tense / hectic</option></select></div>
+      </div>
+      <div>
+        <div class="row"><label for="el">Emotional load (EL)</label><select id="el"><option value="1">1 – low</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5 – very high</option></select></div>
+        <div class="row"><label for="aut">Autonomy / control (AUT)</label><select id="aut"><option value="1">1 – high control</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5 – very little control</option></select></div>
+        <div class="row"><label for="sup">Support (SUP)</label><select id="sup"><option value="1">1 – strong support</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5 – no support</option></select></div>
+        <div class="row"><label for="valc">Values conflict (VAL)</label><select id="valc"><option value="1">1 – none</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5 – strong / frequent</option></select></div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" id="resetBtn">Reset</button><button class="btn" id="shareBtn">Share result (URL)</button></div>
+  </section>
+  <section class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div><div style="color:#666">Overall score</div><div class="score" id="score">—</div></div>
+      <div id="badge" class="pill">—</div>
+    </div>
+    <div class="tip" id="message" style="margin-top:12px">Fill the fields to get your evaluation.</div>
+    <div style="font-size:.9rem;color:#555;margin-top:10px">Weights (Pro): WI 0.40 · SLP 0.10 · REC 0.10 · LSR 0.10 · EL 0.10 · AUT 0.10 · SUP 0.05 · VAL 0.05</div>
+  </section>
+  <section class="card">
+    <h3 style="margin-top:0">Sub‑scores (0–100 = higher risk)</h3>
+    <div class="bars">
+      <div><span class="subscore">WI:</span> <span id="wiVal">—</span><div class="bar"><span id="wiBar"></span></div></div>
+      <div><span class="subscore">SLP:</span> <span id="slpVal">—</span><div class="bar"><span id="slpBar"></span></div></div>
+      <div><span class="subscore">REC:</span> <span id="recVal">—</span><div class="bar"><span id="recBar"></span></div></div>
+      <div><span class="subscore">LSR:</span> <span id="lsrVal">—</span><div class="bar"><span id="lsrBar"></span></div></div>
+      <div><span class="subscore">EL:</span> <span id="elVal">—</span><div class="bar"><span id="elBar"></span></div></div>
+      <div><span class="subscore">AUT:</span> <span id="autVal">—</span><div class="bar"><span id="autBar"></span></div></div>
+      <div><span class="subscore">SUP:</span> <span id="supVal">—</span><div class="bar"><span id="supBar"></span></div></div>
+      <div><span class="subscore">VAL:</span> <span id="valVal">—</span><div class="bar"><span id="valBar"></span></div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h3 style="margin:0 0 8px 0;">Like it? Buy me a coffee ☕</h3>
+    <a id="coffeeLink" href="https://buymeacoffee.com/intomi" target="_blank" rel="noopener" style="display:inline-block;padding:10px 14px;border-radius:999px;border:1px solid var(--accent);text-decoration:none;font-weight:800;background:var(--accent);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)">Invite me for a coffee</a>
+  </section>
+</main>
+<footer>This tool is for information only and does not replace professional advice.</footer>
+<script>
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))} function map15(x){return (x-1)/4*100} function toNum(el){const v=parseFloat(el.value);return isNaN(v)?null:v}
+const ids=["wi","sleep","rec","lsr","el","aut","sup","valc"]; const elms=Object.fromEntries(ids.map(id=>[id,document.getElementById(id)]));
+const bars={wi:wiBar,slp:slpBar,rec:recBar,lsr:lsrBar,el:elBar,aut:autBar,sup:supBar,val:valBar}; const vals={wi:wiVal,slp:slpVal,rec:recVal,lsr:lsrVal,el:elVal,aut:autVal,sup:supVal,val:valVal};
+function compute(){const wi=map15(parseInt(elms.wi.value)); const S=toNum(elms.sleep); const slp=(S==null)?0:clamp((7.5-S)/3*100,0,100); const R=toNum(elms.rec); const rec=(R==null)?0:clamp((60-R)/60*100,0,100);
+  const lsr=map15(parseInt(elms.lsr.value)); const el=map15(parseInt(elms.el.value)); const aut=map15(parseInt(elms.aut.value)); const sup=map15(parseInt(elms.sup.value)); const val=map15(parseInt(elms.valc.value));
+  const bri=Math.round(0.40*wi+0.10*slp+0.10*rec+0.10*lsr+0.10*el+0.10*aut+0.05*sup+0.05*val);
+  const set=(k,v)=>{bars[k].style.width=v+'%'; vals[k].textContent=Math.round(v)}; set('wi',wi); set('slp',slp); set('rec',rec); set('lsr',lsr); set('el',el); set('aut',aut); set('sup',sup); set('val',val);
+  score.textContent=isNaN(bri)?'—':bri; let cls='pill', t='—', tip=''; if(!isNaN(bri)){ if(bri>=75){cls+=' red';t='CRITICAL';tip='Critical risk: reduce load short‑term and ask for help.'} else if(bri>=60){cls+=' orange';t='HIGH';tip='High risk: plan targeted changes for next week.'} else if(bri>=35){cls+=' yellow';t='ELEVATED';tip='Elevated load: fine‑tune sleep and recovery.'} else {cls+=' green';t='OK';tip='You look fine: keep sustainable habits.'} }
+  badge.className=cls; badge.textContent=t; message.textContent=tip;
+  const params=new URLSearchParams(); for(const id of ids){ params.set(id, elms[id].value) } history.replaceState(null,'',location.pathname+'?'+params.toString());
+}
+for(const id of ids){ elms[id].addEventListener('input', compute) } resetBtn.addEventListener('click', ()=>{ wi.value='2'; sleep.value='7.0'; rec.value='40'; lsr.value='2'; el.value='2'; aut.value='2'; sup.value='2'; valc.value='2'; compute() });
+shareBtn.addEventListener('click', ()=>{ navigator.clipboard.writeText(location.href).then(()=>alert('Link copied.')) });
+compute();
+</script>
+</body>
+</html>
